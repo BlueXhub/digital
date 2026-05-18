@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Digital Depot Hub</title>
+
+<link rel="icon" type="image/png" href="./favicon.png">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+
+body{
+  min-height:100vh;
+
+  background:
+    radial-gradient(circle at top left, rgba(0,212,255,0.18), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(79,70,229,0.2), transparent 35%),
+    linear-gradient(
+      -45deg,
+      #020617,
+      #071126,
+      #0f172a,
+      #111c44,
+      #1e3a8a,
+      #0f172a,
+      #020617
+    );
+
+  background-size:200% 200%;
+  animation:animatedBg 16s ease infinite;
+
+  overflow-x:hidden;
+  position:relative;
+}
+
+@keyframes animatedBg{
+  0%{background-position:0% 50%;}
+  25%{background-position:50% 100%;}
+  50%{background-position:100% 50%;}
+  75%{background-position:50% 0%;}
+  100%{background-position:0% 50%;}
+}
+
+
+/* PARTICLES */
+
+#particles{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:-2;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.particle{
+  position:absolute;
+  width:3px;
+  height:3px;
+  background:rgba(255,255,255,0.6);
+  border-radius:50%;
+  animation:floatUp linear infinite;
+  opacity:0.7;
+}
+
+@keyframes floatUp{
+  from{
+    transform:translateY(100vh);
+    opacity:0;
+  }
+
+  10%{
+    opacity:0.8;
+  }
+
+  to{
+    transform:translateY(-10vh);
+    opacity:0;
+  }
+}
+
+/* HEADER */
+
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  padding:18px 40px;
+
+  position:sticky;
+  top:0;
+
+  background:rgba(10,15,31,0.7);
+
+  backdrop-filter:blur(14px);
+
+  border-bottom:1px solid rgba(255,255,255,0.05);
+
+  z-index:999;
+}
+
+header h1{
+  color:#00d4ff;
+  font-size:20px;
+}
+
+nav a{
+  margin-left:18px;
+  color:#cbd5e1;
+  text-decoration:none;
+  font-size:14px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+nav a:hover{
+  color:#00d4ff;
+}
+
+nav a.active{
+  color:#00d4ff;
+  font-weight:bold;
+}
+
+/* HERO */
+
+.hero{
+  text-align:center;
+  padding:90px 20px 40px;
+}
+
+.hero h2{
+  font-size:44px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #00d4ff,
+      #4f46e5
+    );
+
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+  color:#94a3b8;
+  margin-top:10px;
+}
+
+/* GENERAL */
+
+.section{
+  padding:40px 20px;
+  max-width:1100px;
+  margin:auto;
+}
+
+.tab{
+  display:none;
+}
+
+.tab.active{
+  display:block;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:20px;
+  margin-top:20px;
+}
+
+/* CARDS */
+
+.card{
+  background:rgba(255,255,255,0.04);
+
+  border:1px solid rgba(255,255,255,0.06);
+
+  padding:18px;
+
+  border-radius:14px;
+
+  transition:.25s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+}
+
+.tag{
+  display:inline-block;
+
+  background:#00d4ff;
+  color:black;
+
+  font-size:11px;
+  padding:3px 8px;
+
+  border-radius:20px;
+
+  margin-bottom:8px;
+
+  font-weight:bold;
+}
+
+.limited{
+  background:#ef4444;
+  color:white;
+}
+
+.price{
+  color:#00d4ff;
+  font-weight:bold;
+  margin:10px 0;
+}
+
+.btn{
+  padding:10px 14px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #00d4ff,
+      #3b82f6
+    );
+
+  border:none;
+  border-radius:10px;
+
+  color:black;
+  font-weight:bold;
+
+  cursor:pointer;
+
+  transition:.2s;
+}
+
+.btn:hover{
+  transform:scale(1.03);
+}
+
+.btn:disabled{
+  background:gray;
+  cursor:not-allowed;
+}
+
+/* CART */
+
+#cartBox{
+  background:rgba(255,255,255,0.04);
+
+  border:1px solid rgba(255,255,255,0.06);
+
+  padding:20px;
+
+  border-radius:14px;
+
+  margin-top:20px;
+}
+
+/* UPDATE LOG */
+
+.log-controls{
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  margin-bottom:20px;
+  flex-wrap:wrap;
+}
+
+.filter-btn{
+  padding:6px 12px;
+
+  border-radius:8px;
+
+  border:1px solid rgba(255,255,255,0.1);
+
+  background:rgba(255,255,255,0.05);
+
+  color:white;
+
+  cursor:pointer;
+
+  font-size:12px;
+}
+
+.log-card{
+  background:rgba(255,255,255,0.04);
+
+  border:1px solid rgba(255,255,255,0.06);
+
+  padding:16px;
+
+  border-radius:14px;
+
+  margin-top:12px;
+}
+
+.log-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:8px;
+}
+
+.badge{
+  font-size:11px;
+  padding:3px 8px;
+  border-radius:20px;
+  font-weight:bold;
+}
+
+.new{
+  background:#22c55e;
+  color:black;
+}
+
+
+.readded {
+  background: greenyellow;
+  color: black;
+}
+.remove {
+  background: red;
+  color: black;
+}
+.fix{
+  background:#f59e0b;
+  color:black;
+}
+
+.big{
+  background:#ef4444;
+  color:white;
+}
+
+.timer{
+  font-size:12px;
+  color:#fbbf24;
+  margin-bottom:8px;
+}
+
+/* ANNOUNCEMENTS */
+
+.announcement-page-header{
+  text-align:center;
+  margin-bottom:35px;
+}
+
+.announcement-page-header h2{
+  font-size:42px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #00d4ff,
+      #4f46e5
+    );
+
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.announcement-page-header p{
+  color:#94a3b8;
+  margin-top:10px;
+}
+
+.announcement-feed{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.announcement-post{
+  position:relative;
+  overflow:hidden;
+
+  background:rgba(255,255,255,0.04);
+
+  border:1px solid rgba(255,255,255,0.08);
+
+  border-radius:18px;
+
+  padding:24px;
+
+  transition:.3s;
+
+  backdrop-filter:blur(14px);
+}
+
+.announcement-post:hover{
+  transform:translateY(-5px);
+
+  border-color:rgba(0,212,255,0.4);
+
+  box-shadow:
+    0 0 20px rgba(0,212,255,0.12);
+}
+
+.announcement-post::before{
+  content:"";
+
+  position:absolute;
+
+  top:0;
+  left:0;
+
+  width:100%;
+  height:3px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #00d4ff,
+      #4f46e5
+    );
+}
+
+.major-post{
+  background:
+    linear-gradient(
+      135deg,
+      rgba(239,68,68,0.12),
+      rgba(255,255,255,0.04)
+    );
+}
+
+.announcement-post h3{
+  color:white;
+  font-size:24px;
+  margin-top:12px;
+}
+
+.announcement-post p{
+  color:#cbd5e1;
+  margin-top:12px;
+  line-height:1.7;
+}
+
+.announcement-date-post{
+  color:#94a3b8;
+  font-size:13px;
+  margin-top:8px;
+}
+
+.announcement-badge-post{
+  display:inline-block;
+
+  padding:5px 10px;
+
+  border-radius:20px;
+
+  font-size:11px;
+  font-weight:bold;
+}
+
+.major-badge{
+  background:#ef4444;
+  color:white;
+}
+
+.update-badge{
+  background:#0ea5e9;
+  color:white;
+}
+
+.feature-badge{
+  background:#22c55e;
+  color:black;
+}
+
+.fix-badge{
+  background:#f59e0b;
+  color:black;
+}
+
+
+.soon-badge{
+  background:#0ea5e9;
+  color:white;
+}
+
+.removed-badge {
+  background: red;
+  color: black;
+}
+
+
+/* FLOATING CART COUNTER */
+
+#cartCounter{
+  position:fixed;
+  top:85px;
+  right:25px;
+  z-index:9999;
+
+  background:rgba(15,23,42,0.9);
+  color:white;
+
+  border:1px solid rgba(0,212,255,0.3);
+  border-radius:999px;
+
+  padding:10px 16px;
+
+  font-size:14px;
+  font-weight:bold;
+
+  cursor:pointer;
+
+  backdrop-filter:blur(12px);
+
+  box-shadow:0 0 20px rgba(0,212,255,0.15);
+
+  transition:.2s;
+}
+
+#cartCounter:hover{
+  transform:scale(1.05);
+  border-color:#00d4ff;
+}
+
+
+/* OPENING INTRO */
+
+#intro{
+  position:fixed;
+  inset:0;
+  background:#020617;
+  z-index:99999;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+
+  animation:introFade 1s ease forwards;
+  animation-delay:14s;
+}
+
+#intro h1{
+  font-size:46px;
+  color:#00d4ff;
+  opacity:0;
+  animation:logoFade 1s ease forwards;
+}
+
+#intro p{
+  color:#94a3b8;
+  margin-top:12px;
+  opacity:0;
+  animation: logoFade  1s ease forwards;
+}
+
+#intro p:nth-of-type(1) {
+  animation-delay: .7s;
+}
+
+#intro p:nth-of-type(2) {
+  animation-delay: 1.4s;
+}
+
+#intro p:nth-of-type(3) {
+  animation-delay: 2.4s;
+}
+.intro-glow{
+  position:absolute;
+  width:260px;
+  height:260px;
+  background:rgba(0,212,255,0.25);
+  filter:blur(70px);
+  border-radius:50%;
+  animation:glowPulse 2s ease infinite;
+}
+
+@keyframes logoFade{
+  from{
+    opacity:0;
+    transform:translateY(20px) scale(.95);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+}
+
+@keyframes glowPulse{
+  0%,100%{
+    transform:scale(1);
+    opacity:.6;
+  }
+
+  50%{
+    transform:scale(1.35);
+    opacity:1;
+  }
+}
+
+@keyframes introFade{
+  to{
+    opacity:0;
+    visibility:hidden;
+  }
+}
+
+
+/* NEON RAIN */
+
+.neon-rain{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:-7;
+}
+
+.rain-drop{
+  position:absolute;
+  width:2px;
+  height:120px;
+
+  border-radius:999px;
+
+  background:linear-gradient(
+    to bottom,
+    rgba(0,212,255,0),
+    rgba(0,212,255,.9)
+  );
+
+  opacity:.7;
+
+  animation:rainFall linear forwards;
+}
+
+@keyframes rainFall{
+
+  from{
+    transform:translateY(-150px);
+    opacity:0;
+  }
+
+  10%{
+    opacity:1;
+  }
+
+  to{
+    transform:translateY(120vh);
+    opacity:0;
+  }
+}
+
+
+
+/* DRONE */
+
+.drone-area{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:-6;
+}
+
+.drone{
+  position:absolute;
+
+  width:70px;
+  height:18px;
+
+  border-radius:999px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #00d4ff,
+      #4f46e5
+    );
+
+  box-shadow:
+    0 0 20px #00d4ff,
+    0 0 40px #4f46e5;
+
+  top:20%;
+  left:-120px;
+
+  animation:droneFly 18s linear infinite;
+}
+
+.drone::before,
+.drone::after{
+  content:"";
+
+  position:absolute;
+
+  width:10px;
+  height:10px;
+
+  border-radius:50%;
+
+  background:#00d4ff;
+
+  top:4px;
+}
+
+.drone::before{
+  left:8px;
+}
+
+.drone::after{
+  right:8px;
+}
+
+@keyframes droneFly{
+
+  0%{
+    transform:
+      translateX(-150px)
+      translateY(0);
+  }
+
+  25%{
+    transform:
+      translateX(30vw)
+      translateY(40px);
+  }
+
+  50%{
+    transform:
+      translateX(60vw)
+      translateY(-20px);
+  }
+
+  75%{
+    transform:
+      translateX(90vw)
+      translateY(30px);
+  }
+
+  100%{
+    transform:
+      translateX(120vw)
+      translateY(0);
+  }
+}
+
+
+/* BLACK HOLE PORTAL */
+
+.blackhole-container{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:-9;
+}
+
+.blackhole{
+  position:absolute;
+
+  width:700px;
+  height:700px;
+
+  top:50%;
+  left:50%;
+
+  transform:translate(-50%,-50%);
+
+  border-radius:50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(0,0,0,1) 20%,
+      rgba(15,23,42,.9) 45%,
+      rgba(0,212,255,.15) 65%,
+      rgba(79,70,229,.12) 80%,
+      transparent 100%
+    );
+
+  filter:blur(8px);
+
+  animation:blackholeSpin 18s linear infinite;
+}
+
+.blackhole::before{
+  content:"";
+
+  position:absolute;
+  inset:-60px;
+
+  border-radius:50%;
+
+  background:
+    conic-gradient(
+      from 0deg,
+      transparent,
+      rgba(0,212,255,.35),
+      transparent,
+      rgba(79,70,229,.3),
+      transparent
+    );
+
+  animation:blackholeSpinReverse 10s linear infinite;
+
+  filter:blur(25px);
+}
+
+.blackhole-ring{
+  position:absolute;
+
+  width:850px;
+  height:850px;
+
+  top:50%;
+  left:50%;
+
+  transform:translate(-50%,-50%);
+
+  border-radius:50%;
+
+  border:2px solid rgba(0,212,255,.08);
+
+  box-shadow:
+    0 0 80px rgba(0,212,255,.08),
+    inset 0 0 80px rgba(79,70,229,.08);
+
+  animation:ringPulse 5s ease-in-out infinite;
+}
+
+@keyframes blackholeSpin{
+
+  from{
+    transform:translate(-50%,-50%) rotate(0deg);
+  }
+
+  to{
+    transform:translate(-50%,-50%) rotate(360deg);
+  }
+}
+
+@keyframes blackholeSpinReverse{
+
+  from{
+    transform:rotate(360deg);
+  }
+
+  to{
+    transform:rotate(0deg);
+  }
+}
+
+@keyframes ringPulse{
+
+  0%,100%{
+    transform:translate(-50%,-50%) scale(1);
+    opacity:.6;
+  }
+
+  50%{
+    transform:translate(-50%,-50%) scale(1.05);
+    opacity:1;
+  }
+}
+</style>
+</head>
+
+<body>
+
+
+
+<div id="particles"></div>
+
+
+
+<div class="blackhole-container">
+  <div class="blackhole"></div>
+  <div class="blackhole-ring"></div>
+</div>
+
+<div class="neon-rain"></div>
+
+
+<div class="drone-area">
+  <div class="drone"></div>
+</div>
+
+
+<div id="intro">
+  <div class="intro-glow"></div>
+
+  <h1>Digital Depot Hub</h1>
+  <p>Welcome to Digital Depot Hub</p>
+
+  <p>Glad to have you here!</p>
+
+  <p>Buy our products here!</p>
+</div>
+
+<div id="cartCounter" onclick="showTab('cart', document.querySelectorAll('nav a')[1])">
+  🛒 0 Items
+</div>
+
+
+<header>
+  <h1>Digital Depot Hub</h1>
+
+  <nav>
+    <a onclick="showTab('products', this)">Shop</a>
+    <a onclick="showTab('cart', this)">Cart</a>
+    <a onclick="showTab('updates', this)">Updates</a>
+    <a onclick="showTab('announcements', this)">Announcements</a>
+    <a onclick="showTab('about', this)">About Us</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Premium Digital Products</h2>
+  <p>Roblox systems, Discord bots & developer tools</p>
+</section>
+
+<!-- PRODUCTS -->
+
+<section class="section tab" id="products">
+
+  <h2>Products</h2>
+
+  <div class="grid">
+
+    <div class="card">
+      <span class="tag">BEST</span>
+
+      <h3>Inventory System</h3>
+
+      <div class="price">$3</div>
+
+      <button class="btn"
+      onclick="addToCart(
+      'Inventory System',
+      3,
+      'https://daniwight.gumroad.com/l/ozpnlj'
+      )">
+      Buy Now
+      </button>
+    </div>
+
+    <div class="card">
+      <span class="tag limited">LIMITED</span>
+
+      <h3>Limited UI Pack</h3>
+
+      <div class="price">$5</div>
+
+      <div class="timer" id="timer1"></div>
+
+      <button class="btn"
+      id="btn1"
+      onclick="addToCart(
+      'Limited UI Pack',
+      5,
+      'https://your.gumroad.com/l/ui'
+      )">
+      Buy Limited
+      </button>
+    </div>
+
+    <div class="card">
+      <span class="tag limited">LIMITED</span>
+
+      <h3>Ultra Script Pack</h3>
+
+      <div class="price">$8</div>
+
+      <div class="timer" id="timer2"></div>
+
+      <button class="btn"
+      id="btn2"
+      onclick="addToCart(
+      'Ultra Script Pack',
+      8,
+      'https://your.gumroad.com/l/script'
+      )">
+      Buy Limited
+      </button>
+      </div>
+
+      <div class="card">
+    <span class="tag">COMIG SOON</span>
+
+    <h3>AFK SYSTEM</h3>
+
+    <div class="price">$4</div>
+
+    <button class="btn"
+    id="btn3",
+    onclick="addToCart(
+      'AFK System',
+      4,
+      'https://your.gumroad.com/l/comingsoon'
+    )">
+    SOON
+    </button>
+    </div>
+
+    <div class="card">
+      <span class="tag limited">LIMITED</span>
+
+      <h3>Legendary Pack</h3>
+
+      <div class="price">$12</div>
+
+      <div class="timer" id="timer1"></div>
+     
+      <button class="btn"
+      id="btn4",
+      onclick="addToCart(
+        'LEGENDARY PACK',
+        12,
+        'https://gumroad.com/l/cominsoon'
+      )">
+      SOON
+      </button>
+    </div>
+  </div>
+
+  
+
+</section>
+
+<!-- CART -->
+
+<section class="section tab" id="cart">
+
+  <h2>Cart</h2>
+
+  <div id="cartBox">
+
+    <div id="cartItems">
+      Cart is empty
+    </div>
+
+    <h3 id="total"
+    style="margin-top:15px;">
+      Total: $0
+    </h3>
+
+    <button class="btn"
+    style="margin-top:15px;"
+    onclick="checkout()">
+      Checkout (Gumroad)
+    </button>
+
+  </div>
+
+</section>
+
+<!-- UPDATES -->
+
+<section class="section tab" id="updates">
+
+  <h2>Changelog</h2>
+
+  <div class="log-controls">
+
+    <button class="filter-btn"
+    onclick="renderLogs('all')">
+    All
+    </button>
+
+    <button class="filter-btn"
+    onclick="renderLogs('new')">
+    Features
+    </button>
+
+    <button class="filter-btn"
+    onclick="renderLogs('fix')">
+    Fixes
+    </button>
+
+    <button class="filter-btn"
+    onclick="renderLogs('remove')">Removed
+  </button>
+
+    <button class="filter-btn"
+    onclick="renderLogs('big')">
+    Major
+    </button>
+
+    <button class="filter-btn "
+    onclick="renderLogs('readded')">Readded
+  </button>
+  </div>
+
+  <div id="logBox"></div>
+
+</section>
+
+<!-- ANNOUNCEMENTS -->
+
+<section class="section tab" id="announcements">
+
+  <div class="announcement-page-header">
+    <h2>Announcements</h2>
+    <p>Latest news from Digital Depot Hub</p>
+  </div>
+
+
+  <div class="announcement-post">
+    <div class="announcement-badge-post feature-badge">FEATURE
+  
+    </div>
+
+    <div class="announcement-date-post">
+      May 2026
+    </div>
+
+    <p>New Feature added to the cart system! Remove from cartt button</p>
+  </div>
+
+  <div class="announcement-post">
+    <div class="announcement-badge-post feature-badge">FEATURE
+
+    </div>
+
+    <div class="announcement-date-post">May 2026
+    </div>
+
+    <p>New Features: Music Player! Cart Items ETC</p>
+  </div>
+
+  <div class="announcement-post">
+    <div class="announcement-badge-post removed-badge">REMOVED
+    </div>
+    <div class="announcement-badge-post feature-badge">FEATURE 
+
+    </div>
+
+    <div class="announcement-date-post">MAY 2026
+
+    </div>
+
+    <p>We removed the music player and intro</p>
+    <p>But we readded the intro because the staff team liked it.</p>
+
+    <footer style="
+    margin-top: 15px;
+    color: #94a3b8;
+    font-size: 13px;
+    ">— Digital Depot Hub Developer</footer>
+  </div>
+
+<div class="announcement-post">
+
+  <div class="announcement-badge-post feature-badge">
+    FEATURE
+  </div>
+
+  <div class="announcement-badge-post major-badge">
+    MAJOR
+  </div>
+
+  <div class="announcement-date-post">
+    May 2026
+  </div>
+
+  <p>🌌 New Black Hole Portal background effect added!</p>
+
+  <p>🎇 New Neon Rain effect added!</p>
+
+  <p>🛸 New Drone animation effect added!</p>
+
+  <footer style="
+    margin-top:15px;
+    color:#94a3b8;
+    font-size:13px;
+  ">
+    — Digital Depot Hub Developer
+  </footer>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="section tab" id="about">
+
+  <div class="card"
+  style="max-width:700px;margin:auto;text-align:center;">
+
+    <h3>About Digital Depot Hub</h3>
+
+    <p style="color:#94a3b8;margin-top:10px;">
+
+      We're a developer hub focused on creating Roblox systems,
+      Discord bots, and digital tools.
+
+    </p>
+
+    <button class="btn"
+    style="margin-top:15px;"
+    onclick="showTab('products', document.querySelectorAll('nav a')[0])">
+
+      View My Products
+
+    </button>
+
+  </div>
+
+</section>
+
+<script>
+
+/* CART */
+
+let cart = [];
+
+function addToCart(n,p,l){
+
+  cart.push({
+    name:n,
+    price:p,
+    link:l
+  });
+
+  updateCart();
+}
+
+function removeFromCart(index){
+
+  cart.splice(index,1);
+
+  updateCart();
+}
+
+function updateCart(){
+
+  let box =
+    document.getElementById("cartItems");
+
+  let total =
+    document.getElementById("total");
+
+  let cartCounter =
+    document.getElementById("cartCounter");
+
+  cartCounter.innerHTML =
+    `🛒 ${cart.length} Items`;
+
+  if(cart.length===0){
+
+    box.innerHTML="Cart is empty";
+
+    total.innerHTML="Total: $0";
+
+    return;
+  }
+
+  let sum = 0;
+
+  box.innerHTML = "";
+
+  cart.forEach((c,index)=>{
+
+    sum += c.price;
+
+    box.innerHTML += `
+
+    <div style="
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:rgba(255,255,255,0.03);
+      padding:14px;
+      border-radius:12px;
+      margin-bottom:12px;
+      border:1px solid rgba(255,255,255,0.05);
+    ">
+
+      <div>
+
+        <strong style="
+          color:white;
+          font-size:16px;
+        ">
+          ${c.name}
+        </strong>
+
+        <br>
+
+        <span style="
+          color:#00d4ff;
+          font-weight:bold;
+        ">
+          $${c.price}
+        </span>
+
+      </div>
+
+      <button
+        class="btn"
+        style="
+          background:#ef4444;
+          color:white;
+          padding:8px 14px;
+        "
+        onclick="removeFromCart(${index})">
+
+        Remove
+
+      </button>
+
+    </div>
+
+    `;
+  });
+
+  total.innerHTML =
+    "Total: $" + sum;
+}
+function checkout(){
+
+  cart.forEach(i=>
+    window.open(i.link,"_blank")
+  );
+
+  cart=[];
+
+  updateCart();
+}
+
+/* TABS */
+
+function showTab(tabId, el){
+
+  document.querySelectorAll(".tab")
+  .forEach(t =>
+    t.classList.remove("active")
+  );
+
+  document.getElementById(tabId)
+  .classList.add("active");
+
+  document.querySelectorAll("nav a")
+  .forEach(a =>
+    a.classList.remove("active")
+  );
+
+  if(el){
+    el.classList.add("active");
+  }
+}
+
+/* DEFAULT TAB */
+
+showTab(
+  "products",
+  document.querySelector("nav a")
+);
+
+/* UPDATE LOG */
+
+let logs = [
+
+{
+title:"Store Launch",
+desc:"Digital Depot Hub released",
+type:"big",
+date:"v1.0"
+},
+
+{
+title:"Cart System",
+desc:"Shopping system added",
+type:"new",
+date:"v1.1"
+},
+
+{
+title:"Limited System",
+desc:"Per-product timers added",
+type:"new",
+date:"v1.2"
+},
+
+{
+title:"Bug Fixes",
+desc:"Fixed the Inventory system link and price text",
+type:"fix",
+date:"v1.3"
+},
+
+{
+  title: "New Feature: Remove from Cart",
+  desc: "Added a new button to remove items from the cart before checkout.",
+  type: "new",
+  date: "v1.4"
+},
+{
+  title: "New Feature: Music Player",
+  desc: "Added a background music player with a selection of music, you can pause and play.",
+  type: "new",
+  date: "v1.5"
+},
+{
+  title: "Removed Intro & Music player",
+  desc: "We removed the intro and the music player",
+  type: "remove",
+  date: "v1.6"
+},
+{
+  title: "Readded Intro",
+  desc: "The intro is back!",
+  type: "readded",
+  date: "V1.7"
+},
+
+{
+  title: "New Big Feature: Black Hole Portal Background Effect",
+  desc: "Added a new black hole portal",
+  type: "big",
+  date: "v1.8"
+},
+
+{
+  title: "Rain Effect Added + Drone Added",
+  desc: "Added a new rain effect and a flying drone",
+  type: "new",
+  date: "v1.8.1"
+}
+
+];
+
+function renderLogs(filter="all"){
+
+  const box =
+    document.getElementById("logBox");
+
+  box.innerHTML = "";
+
+  logs
+  .filter(l =>
+    filter==="all" || l.type===filter
+  )
+
+  .forEach(l=>{
+
+    box.innerHTML += `
+
+    <div class='log-card'>
+
+      <div class='log-top'>
+
+        <strong>
+          ${l.date} - ${l.title}
+        </strong>
+
+        <span class='badge ${l.type}'>
+          ${l.type.toUpperCase()}
+        </span>
+
+      </div>
+
+      <p>${l.desc}</p>
+
+    </div>
+
+    `;
+  });
+}
+
+renderLogs();
+
+/* TIMERS */
+
+const limitedProducts = {
+
+  timer1:{
+    endTime:Date.now()+(10*60*1000)
+  },
+
+  timer2:{
+    endTime:Date.now()+(2*24*60*60*1000)
+  }
+};
+
+function updateTimers(){
+
+  for(let id in limitedProducts){
+
+    let data = limitedProducts[id];
+
+    let timerEl =
+      document.getElementById(id);
+
+    let btnEl =
+      document.getElementById(
+        "btn"+id.replace("timer","")
+      );
+
+    if(!timerEl || !btnEl)
+    continue;
+
+    let diff =
+      data.endTime-Date.now();
+
+    if(diff<=0){
+
+      timerEl.innerHTML="EXPIRED";
+
+      btnEl.disabled=true;
+
+      btnEl.innerText="Sold Out";
+
+      continue;
+    }
+
+    let m =
+      Math.floor(diff/60000);
+
+    let s =
+      Math.floor((diff%60000)/1000);
+
+    timerEl.innerHTML =
+      `Ends in ${m}m ${s}s`;
+  }
+}
+
+setInterval(updateTimers,1000);
+
+updateTimers();
+
+/* PARTICLES */
+
+const particles =
+  document.getElementById("particles");
+
+for(let i=0;i<70;i++){
+
+  const p =
+    document.createElement("div");
+
+  p.classList.add("particle");
+
+  p.style.left =
+    Math.random()*100+"vw";
+
+  p.style.animationDuration =
+    (Math.random()*8+6)+"s";
+
+  p.style.animationDelay =
+    Math.random()*5+"s";
+
+  p.style.opacity =
+    Math.random();
+
+  particles.appendChild(p);
+}
+
+/* NEON RAIN */
+
+const rainContainer =
+  document.querySelector(".neon-rain");
+
+function createRain(){
+
+  const drop =
+    document.createElement("div");
+
+  drop.classList.add("rain-drop");
+
+  drop.style.left =
+    Math.random()*window.innerWidth+"px";
+
+  drop.style.animationDuration =
+    (Math.random()*1.5+1)+"s";
+
+  drop.style.opacity =
+    Math.random();
+
+  rainContainer.appendChild(drop);
+
+  setTimeout(()=>{
+    drop.remove();
+  },3000);
+}
+
+setInterval(createRain,120);
+
+</script>
+
+</body>
+</html>
